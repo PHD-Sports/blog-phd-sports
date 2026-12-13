@@ -29,9 +29,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
@@ -54,17 +51,6 @@ export const metadata: Metadata = {
     description: "Notícias e tendências do mercado fitness brasileiro",
     images: ['https://www.academiaphdsports.com.br/og-image.png'],
     creator: '@phdsports',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   // verification: { google: 'CÓDIGO_AQUI' }, // Adicionar quando registrar no Google Search Console
   category: 'fitness',

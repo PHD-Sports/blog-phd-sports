@@ -106,7 +106,7 @@ export default function FranqueadoPage() {
             
             <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-8">
               Faça parte da maior rede de academias do Brasil. 
-              Investimento seguro, retorno garantido e suporte completo.
+              Conheça os modelos de franquia Ph.D Sports, o investimento previsto e o suporte oferecido. Fale com a equipe de expansão.
             </p>
 
             <div className="flex flex-wrap justify-center gap-8 mt-12">

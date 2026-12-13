@@ -1,7 +1,11 @@
 import { Metadata } from 'next';
 import { getNoticiaBySlug, getNoticias, getAllSlugs, getTagsFromNoticia } from '@/lib/supabase';
 import NoticiaClient from './NoticiaClient';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { indexableRobots } from '@/lib/seo';
+
+const findNoticia = cache(getNoticiaBySlug);
 
 function extractFaqFromMarkdown(content: string): { question: string; answer: string }[] {
   const lines = content.split('\n');
@@ -57,11 +61,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
 
-  const noticia = await getNoticiaBySlug(slug);
+  const noticia = await findNoticia(slug);
   
   if (!noticia) {
     return {
-      title: 'Notícia não encontrada | Ph.D Sports Blog',
+      title: 'Notícia não encontrada',
+      robots: { index: false, follow: false },
+      alternates: null,
       description: 'A página que você procura não foi encontrada.',
     };
   }
@@ -89,23 +95,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   ];
 
   return {
-    title: `${noticia.titulo} | Ph.D Sports Blog`,
+    title: noticia.titulo,
     description: noticia.resumo,
     keywords: [...new Set(keywords)],
     authors: [{ name: noticia.autor }],
     creator: 'Ph.D Sports',
     publisher: 'Ph.D Sports',
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: indexableRobots,
     openGraph: {
       type: 'article',
       locale: 'pt_BR',
@@ -150,20 +146,10 @@ interface Props {
 export default async function NoticiaPage({ params }: Props) {
   const { slug } = await params;
 
-  const noticia = await getNoticiaBySlug(slug);
+  const noticia = await findNoticia(slug);
 
   if (!noticia) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-[#131d2f] mb-4">Notícia não encontrada</h1>
-          <p className="text-gray-600 mb-6">O conteúdo que você procura não existe ou foi removido.</p>
-          <Link href="/" className="bg-[#ffdc61] text-[#131d2f] px-6 py-3 rounded-full font-semibold hover:bg-[#ffe580] transition-colors">
-            Voltar para Home
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   const todasNoticias = await getNoticias();

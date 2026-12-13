@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
+import { indexableRobots } from '@/lib/seo';
 import { getNoticias, getCategorias } from '@/lib/supabase';
 import HomeClient from './HomeClient';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  robots: indexableRobots,
+};
 
 // Revalidar a cada 60 segundos (ISR)
 export const revalidate = 60;

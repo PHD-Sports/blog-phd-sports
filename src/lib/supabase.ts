@@ -72,11 +72,10 @@ export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
       )
     `)
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
 
   if (error) {
-    console.error('Erro ao buscar notícia:', error);
-    return null;
+    throw new Error('Erro ao buscar notícia pelo slug', { cause: error });
   }
 
   return data;

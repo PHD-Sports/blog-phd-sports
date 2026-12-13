@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
+import { indexableRobots } from '@/lib/seo';
 
 export const metadata: Metadata = {
+  robots: indexableRobots,
   title: 'Seja um Franqueado Ph.D Sports | Oportunidade de Negócio Fitness',
   description: 'Torne-se um franqueado Ph.D Sports e faça parte da maior rede de academias do Brasil. Investimento a partir de R$ 300.000 com retorno comprovado. Suporte completo e marca consolidada.',
   keywords: [
